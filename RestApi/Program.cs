@@ -29,7 +29,7 @@ builder.Services.AddControllers();
 // Register PasswordManager to read configuration via DI
 builder.Services.AddSingleton<RestApi.Services.PasswordManager>();
 
-/*
+
 var  MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 builder.Services.AddCors(options =>
 {
@@ -42,7 +42,7 @@ builder.Services.AddCors(options =>
         );
     });
 });
-*/
+
 
 
 var key = Encoding.ASCII.GetBytes(builder.Configuration.GetValue<string>("Jwt:Key"));
@@ -134,7 +134,7 @@ app.Use(async (context, next) =>
 });
 
 // Configure Cors policy
-//app.UseCors(MyAllowSpecificOrigins);
+app.UseCors(MyAllowSpecificOrigins);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

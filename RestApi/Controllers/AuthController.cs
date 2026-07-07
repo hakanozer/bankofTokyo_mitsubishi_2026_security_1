@@ -129,11 +129,11 @@ namespace RestApi.Controllers
             // hasan@mail.com'--
             var query = "select * from users where Username = '" + userDto.Username + "' and Password = '" + userDto.Password + "'";
             Console.WriteLine(query);
-            var raw = _context.Users.FromSqlRaw(query).First();
+            var raw = _context.Users.FromSqlRaw(query).FirstOrDefault();
 
             //var query = "select * from users where Username = {0} and Password = {1}";
             //var raw = _context.Users.FromSqlRaw(query, userDto.Username, userDto.Password).First();
-            return Ok(new { raw  });
+            return Ok(new { raw });
         }
 
     } 

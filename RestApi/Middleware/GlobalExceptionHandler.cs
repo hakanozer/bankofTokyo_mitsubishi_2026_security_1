@@ -24,15 +24,17 @@ public class GlobalExceptionHandler
 
     private async Task HandleExceptionAsync(HttpContext httpContext, Exception exception)
     {
+        var errorId = Guid.NewGuid().ToString();
 
         // Detaylı log - sunucu tarafında
         _logger?.LogError(
             exception,
-            "Unhandled exception: {Message} | Path: {Path} | User: {User} | IP: {IP}",
+            "Unhandled exception: {Message} | Path: {Path} | User: {User} | IP: {IP} | ErrorId: {ErrorId}",
             exception.Message,
             httpContext.Request.Path,
             httpContext.User?.FindFirst("sub")?.Value,
-            httpContext.Connection.RemoteIpAddress?.ToString()
+            httpContext.Connection.RemoteIpAddress?.ToString(),
+            errorId
         );
 
 
@@ -40,7 +42,7 @@ public class GlobalExceptionHandler
         var response = new
         {
             error = "An unexpected error occurred. Please try again later.",
-            code = Guid.NewGuid().ToString(),
+            code = errorId,
             timestamp = DateTime.UtcNow
         };
 

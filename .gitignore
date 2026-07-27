@@ -77,8 +77,6 @@ StyleCopReport.xml
 *_h.h
 *.ilk
 *.meta
-RestApi/obj/.*
-RestApi/bin/.*
 *.iobj
 *.pch
 *.pdb
@@ -209,4 +207,5 @@ FakesAssemblies/
 
 # JetBrains Rider
 *.sln.iml
-/RestApi/bin
+/RestApi/bin/
+/RestApi/obj/
